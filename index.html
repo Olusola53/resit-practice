@@ -5823,6 +5823,9 @@ window.PAGE_MAP["pa-pics-chd"] = [{"pg": "p.8, 11", "out": []}, {"pg": "p.10-11"
 window.PAGE_MAP["pa-tf-men"] = [{"pg": "p.276, 278", "out": []}, {"pg": "p.276-277", "out": []}, {"pg": "p.277, 279", "out": [3]}, {"pg": "p.277", "out": []}, {"pg": "p.277-278", "out": []}, {"pg": "p.278", "out": []}, {"pg": "p.278", "out": []}, {"pg": "p.279", "out": []}, {"pg": "p.279-280", "out": []}, {"pg": "p.277-279", "out": [0, 3]}];
 window.PAGE_MAP["pa-pics-men"] = [{"pg": "p.277-278", "out": [0]}, {"pg": "p.277, 279", "out": [1]}, {"pg": "p.277", "out": [2]}, {"pg": "p.276-278", "out": []}, {"pg": "p.276, 278", "out": []}, {"pg": "p.278", "out": [2, 3, 4]}];
 
+// Childhood tumours
+window.PAGE_MAP["pa-tf-onc"] = [{"pg":"p.100-101","out":[]},{"pg":"p.101-102, 105","out":[4]},{"pg":"p.102, 107-108","out":[]},{"pg":"p.103-104","out":[]},{"pg":"p.102-103","out":[]},{"pg":"p.101, 104, 109-111","out":[]},{"pg":"p.113-116","out":[]},{"pg":"p.98","out":[]}];
+
 </script>
 <script>
 // Paediatrics · Picture test (picture + 5 True/False, negative marking −½) · Congenital heart disease.
@@ -9110,6 +9113,105 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
 
 </script>
 <script>
+// Paediatrics · True/False (5 statements per stem, negative marking −½) · Childhood tumours.
+// Source: Paediatrics CS edited.pdf p.97-116 (oncology I and II, childhood solid tumours, oncologic emergencies).
+(function(){
+const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
+const S="Standard teaching";
+window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
+  id: "pa-tf-onc",
+  subject: "Paediatrics",
+  group: "Childhood tumours",
+  type: "tf",
+  title: "Paediatrics T/F · Childhood tumours (8 stems)",
+  negativeMarking: true,
+  questions: [
+    { topic: "Burkitt lymphoma", src: "p.100-101",
+      stem: "Burkitt lymphoma:",
+      items: I([
+        ["It is a B-cell tumour.", true, "p.100."],
+        ["It is associated with Epstein-Barr virus and malaria.", true, "p.100."],
+        ["Radiotherapy is the mainstay of treatment.", false, "Chemotherapy is; radiotherapy is not successful (p.101)."],
+        ["Histology shows a starry-sky appearance.", true, "p.100."],
+        ["It is associated with the t(8;14) translocation.", true, "Also 8;22 and 2;8; c-myc is on chromosome 8 (p.100)."],
+      ]),
+      explain: "Endemic Burkitt: peak 7 years, M>F, jaw and abdomen (p.100). Drugs: cyclophosphamide, vincristine, prednisolone, methotrexate or cytarabine (p.101). Watch for tumour lysis." },
+    { topic: "Wilms tumour", src: "p.101, 105-107; "+S,
+      stem: "Wilms tumour (nephroblastoma):",
+      items: I([
+        ["Peak age is about 3-4 years.", true, "p.101, 105."],
+        ["The mass usually crosses the midline.", false, "It usually does not (p.101)."],
+        ["It is associated with aniridia and hemihypertrophy.", true, "Also Beckwith-Wiedemann, WAGR, Denys-Drash (p.105)."],
+        ["Urinary VMA is characteristically raised.", false, "Raised VMA/HVA points to neuroblastoma (p.102)."],
+        ["The abdomen should be palpated repeatedly to monitor size.", false, "Repeated palpation risks tumour rupture (standard teaching)."],
+      ]),
+      explain: "Stages: I confined, II beyond capsule but fully excised, III residual, IV distant spread, V bilateral (p.106)." },
+    { topic: "Neuroblastoma", src: "p.102, 107-108",
+      stem: "Neuroblastoma:",
+      items: I([
+        ["It arises from neural crest cells.", true, "p.102, 107."],
+        ["The adrenal medulla is a common primary site.", true, "About 50% (p.108)."],
+        ["Calcification may be seen on imaging.", true, "p.102, 107."],
+        ["It can regress spontaneously.", true, "p.107."],
+        ["It is associated with amplification of the N-myc oncogene.", true, "p.107."],
+      ]),
+      explain: "Ill child, hard irregular mass that may cross the midline, black eyes, bone pain, raised urinary VMA/HVA (p.102, 108)." },
+    { topic: "Retinoblastoma", src: "p.103-104",
+      stem: "Retinoblastoma:",
+      items: I([
+        ["Leukocoria (white pupillary reflex) is a common presentation.", true, "p.103."],
+        ["The hereditary form is autosomal recessive.", false, "Autosomal dominant, 90% penetrance (p.103)."],
+        ["It involves chromosome 13.", true, "p.103."],
+        ["Bilateral disease is usually non-hereditary.", false, "Bilateral cases are hereditary; non-hereditary disease is unilateral (p.103)."],
+        ["Squint may be a presenting sign.", true, "p.104."],
+      ]),
+      explain: "60% non-hereditary unilateral, 15% hereditary unilateral, 25% hereditary bilateral (p.103)." },
+    { topic: "Leukaemia", src: "p.102-103",
+      stem: "Childhood leukaemia:",
+      items: I([
+        ["ALL is commoner in children with Down syndrome.", true, "p.102."],
+        ["The bone marrow is the commonest site of relapse in ALL.", true, "Then CNS and testes (p.103)."],
+        ["An initial white cell count above 50,000/mm³ is a good prognostic sign.", false, "It is a bad sign (p.103)."],
+        ["Diagnosis of ALL is confirmed by bone marrow aspiration.", true, "p.103."],
+        ["Age between 2 and 10 years is favourable in ALL.", true, "p.103."],
+      ]),
+      explain: "Marrow failure gives anaemia, infection and bleeding; infiltration gives nodes and hepatosplenomegaly (p.102)." },
+    { topic: "Other tumours", src: "p.101, 104, 109-111",
+      stem: "Concerning other childhood tumours:",
+      items: I([
+        ["Reed-Sternberg cells suggest Hodgkin lymphoma.", true, "p.101."],
+        ["Botryoid rhabdomyosarcoma looks like a bunch of grapes.", true, "p.104."],
+        ["Rhabdomyosarcoma is the commonest soft tissue sarcoma in children.", true, "p.104, 111."],
+        ["The sacrococcygeal region is the commonest extragonadal site of germ cell tumours.", true, "p.110."],
+        ["Alpha-fetoprotein is the marker for choriocarcinoma.", false, "Choriocarcinoma: beta-hCG. AFP: yolk sac tumour (p.111)."],
+      ]),
+      explain: "Germ cell markers: AFP yolk sac, hCG choriocarcinoma, placental ALP seminoma, LDH germinoma (p.111)." },
+    { topic: "Oncological emergencies", src: "p.113-116",
+      stem: "Oncological emergencies:",
+      items: I([
+        ["Tumour lysis syndrome causes hyperkalaemia, hyperuricaemia and hyperphosphataemia.", true, "p.116."],
+        ["Tumour lysis syndrome causes hypercalcaemia.", false, "Calcium is low (p.116)."],
+        ["Dexamethasone is used in spinal cord compression.", true, "p.114."],
+        ["Sedatives should be given freely in superior vena cava syndrome.", false, "Avoid sedatives (p.114)."],
+        ["Severe neutropenia on this slide set means a count below 200/µL.", true, "p.114."],
+      ]),
+      explain: "Obstructive emergencies: SVC and superior mediastinal syndromes, cord compression. Others: cytopenias, tumour lysis, mucositis (p.113)." },
+    { topic: "Chemotherapy side effects", src: "p.98",
+      stem: "Chemotherapy side effects:",
+      items: I([
+        ["Vincristine causes neuropathy.", true, "p.98."],
+        ["Cyclophosphamide causes haemorrhagic cystitis, prevented with mesna.", true, "p.98."],
+        ["Doxorubicin is cardiotoxic.", true, "p.98."],
+        ["L-asparaginase can cause hypersensitivity including anaphylaxis.", true, "p.98."],
+        ["Methotrexate acts by inhibiting microtubule formation.", false, "It inhibits dihydrofolate reductase; vinca alkaloids act on microtubules (p.98)."],
+      ]),
+      explain: "Early radiotherapy effects: alopecia, skin reaction, nausea, diarrhoea, marrow suppression; late: poor growth and second tumours (p.97-98)." },
+  ]
+}]);
+})();
+
+</script>
+<script>
 // Paediatrics · True/False (5 statements per stem, negative marking −½) · Pulmonology paper 1: bronchial asthma and croup.
 // Source: Paediatrics CS edited.pdf, Pulmonology section. Asthma p.282-292, viral croup (ALTB) p.293-294.
 // Statements that go beyond the slides are listed in PAGE_MAP (pa-pages.js) as "outside the slide".
@@ -9751,8 +9853,8 @@ banks.forEach(b=>{const m=PM[b.id]; if(m&&b.questions) b.questions.forEach((q,i)
 const GROUPS=["Menstrual disorders & DUB","Amenorrhoea & PCOS","Abortion","Ectopic pregnancy","Antepartum haemorrhage","Hypertension in pregnancy","Labour & the partograph","Family planning","Infertility","Fibroids & endometriosis","Anaemia in pregnancy","Postpartum haemorrhage & oxytocics"];
 const COMING=["Antenatal care & booking","Gynaecological cancers","Genital infections & STIs","Prolapse & fistulae","Instruments & imaging (picture test)"];
 let curGroup=null;
-const PGROUPS=["Paediatric endocrinology","Infectious diseases","Pulmonology","Rheumatic fever & endocarditis","Neonatal jaundice","Nephrotic syndrome & AGN","Acute diarrhoea & dehydration","Sickle cell disease","Febrile seizures & epilepsy","Congenital heart disease & heart failure","Meningitis & encephalitis"];
-const PCOMING=["Neonatology","Nutrition & malnutrition","Haemato-oncology","Nephrology","Neurology","Gastroenterology"];
+const PGROUPS=["Paediatric endocrinology","Infectious diseases","Pulmonology","Rheumatic fever & endocarditis","Neonatal jaundice","Nephrotic syndrome & AGN","Acute diarrhoea & dehydration","Sickle cell disease","Febrile seizures & epilepsy","Congenital heart disease & heart failure","Meningitis & encephalitis","Childhood tumours"];
+const PCOMING=["Neonatology","Nutrition & malnutrition","Nephrology","Neurology","Gastroenterology"];
 const TYPE_LABEL={cards:"Flashcards",mcq:"Multiple choice",essay:"Essays",fillgap:"Fill in the gap",tf:"True / False (5 stems each, negative marking)",pics:"Picture test (5 True / False per picture)"};
 const TYPE_ORDER=["cards","mcq","tf","pics","fillgap","essay"];
 const countOf=b=>b.type==="cards"?b.cards.length:b.type==="essay"?b.essays.length:b.questions.length;
