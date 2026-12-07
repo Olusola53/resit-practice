@@ -5826,6 +5826,10 @@ window.PAGE_MAP["pa-pics-men"] = [{"pg": "p.277-278", "out": [0]}, {"pg": "p.277
 // Childhood tumours
 window.PAGE_MAP["pa-tf-onc"] = [{"pg":"p.100-101","out":[]},{"pg":"p.101-102, 105","out":[4]},{"pg":"p.102, 107-108","out":[]},{"pg":"p.103-104","out":[]},{"pg":"p.102-103","out":[]},{"pg":"p.101, 104, 109-111","out":[]},{"pg":"p.113-116","out":[]},{"pg":"p.98","out":[]}];
 
+// Infectious diseases: past-paper drill and second picture set
+window.PAGE_MAP["pa-tf-id-6"] = [{"pg":"p.129-131","out":[3,4]},{"pg":"p.128-131","out":[]},{"pg":"p.128-130","out":[]},{"pg":"p.128, 132","out":[0,1,3,4]},{"pg":"p.128-131","out":[]},{"pg":"p.133, 135-136","out":[]},{"pg":"p.132-134","out":[]},{"pg":"p.135","out":[0,3]},{"pg":"p.134-136","out":[1,2]},{"pg":"p.135-136","out":[0,1,4]},{"pg":"p.137","out":[0,1,4]},{"pg":"p.137","out":[1,2,4]},{"pg":"p.137-138","out":[4]},{"pg":"p.137","out":[1,4]}];
+window.PAGE_MAP["pa-pics-id-2"] = [{"pg":"p.132-134","out":[]},{"pg":"p.133-134","out":[]},{"pg":"p.133-134","out":[]},{"pg":"p.136-137","out":[]},{"pg":"","out":[]},{"pg":"p.131","out":[0,2,3]}];
+
 </script>
 <script>
 // Paediatrics · Picture test (picture + 5 True/False, negative marking −½) · Congenital heart disease.
@@ -6244,6 +6248,97 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
         ["Hepatotoxicity and blood dyscrasia are other serious reactions to carbamazepine.", true, "Slide p.273."],
       ]),
       explain: "Link to pharmacology: aromatic AEDs share cross-reactivity (carbamazepine, phenytoin, phenobarbitone); use valproate if a substitute is needed." },
+  ]
+}]);
+})();
+
+</script>
+<script>
+// Paediatrics · Picture test (picture + 5 True/False, −½ per wrong) · Infectious diseases 2: diphtheria, tetanus, measles complications.
+// Real clinical photographs from Wikimedia Commons, linked live, licence and author in each caption. Slides p.128-138.
+(function(){
+const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
+const F=n=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+n+"?width=720";
+window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
+  id: "pa-pics-id-2",
+  subject: "Paediatrics",
+  group: "Infectious diseases",
+  type: "pics",
+  title: "Paediatrics Picture test · Diphtheria, tetanus and measles complications (6 pictures)",
+  negativeMarking: true,
+  secPerQ: 90,
+  questions: [
+    { topic: "Picture: diphtheria", src: "p.133-134", img: F("Dirty_white_pseudomembrane_classically_seen_in_diphtheria_2013-07-06_11-07.jpg"),
+      credit: "Dirty white pseudomembrane in diphtheria. Dileepunnikri, CC BY-SA 3.0, via Wikimedia Commons.",
+      stem: "The throat of an unimmunised child with low-grade fever and a sore throat.",
+      items: I([
+        ["This is a pseudomembrane, the hallmark of diphtheria.", true, "p.133."],
+        ["The membrane is made of necrosed epithelium, fibrin, leucocytes, red cells and organisms.", true, "p.133."],
+        ["The organism is a Gram-negative coccobacillus.", false, "Corynebacterium diphtheriae is Gram-POSITIVE (p.132)."],
+        ["Streptococcal or EBV pharyngitis and pharyngeal candidiasis are differentials.", true, "p.133."],
+        ["Antibiotics alone are enough because they neutralise the toxin.", false, "Antitoxin neutralises toxin; antibiotics (penicillin or erythromycin x 14 days) kill the organism (p.134)."],
+      ]),
+      explain: "Name it: 'grey-white pseudomembrane over the tonsils, in keeping with faucial diphtheria.' Then say: antitoxin, antibiotic, airway watch, ECG for myocarditis, notify, treat contacts." },
+
+    { topic: "Picture: diphtheria", src: "p.133-134", img: F("Diphtheria_bull_neck.5325_lores.jpg"),
+      credit: "Child with 'bull neck' from diphtheria. CDC, public domain, via Wikimedia Commons.",
+      stem: "A toxic child with a swollen neck and a membrane on the tonsils.",
+      items: I([
+        ["This is 'bull neck', from cervical lymphadenitis and soft-tissue oedema.", true, "p.133."],
+        ["It is a sign of severe tonsillar/pharyngeal diphtheria.", true, "p.133."],
+        ["The child is at risk of myocarditis and heart block about 1-2 weeks later.", true, "p.133."],
+        ["Neuropathy usually appears within the first 48 hours.", false, "2-6 weeks later (p.133)."],
+        ["Children under 4 years have a better prognosis.", false, "Poorer, from respiratory obstruction (p.134)."],
+      ]),
+      explain: "Contacts: penicillin or erythromycin for 7 days and immunisation (p.134). The patient gets toxoid after recovery, because infection does not give immunity." },
+
+    { topic: "Picture: diphtheria", src: "p.133-134", img: F("A_diphtheria_skin_lesion_on_the_leg._PHIL_1941_lores.jpg"),
+      credit: "Cutaneous diphtheria on the leg. CDC, public domain, via Wikimedia Commons.",
+      stem: "A chronic, non-healing shallow ulcer on the leg of a child in a hot climate.",
+      items: I([
+        ["This can be cutaneous diphtheria.", true, "p.133."],
+        ["Cutaneous diphtheria is commoner in warm climates.", true, "p.133."],
+        ["The extremities are affected more than the head and trunk.", true, "p.133."],
+        ["Impetigo is a differential diagnosis.", true, "p.134."],
+        ["Skin lesions cannot spread the infection.", false, "Spread is by droplets AND skin exudates (p.133)."],
+      ]),
+      explain: "Unusual sites on the slide: ear (aural), conjunctiva, vulvovagina (p.133)." },
+
+    { topic: "Picture: tetanus", src: "p.136-137", img: F("Lock-jaw_2857.jpg"),
+      credit: "Facial tetany (lockjaw) in tetanus. CDC/Dr. Thomas F. Sellers, Emory University, public domain, via Wikimedia Commons.",
+      stem: "A patient who stepped on a nail 10 days ago cannot open the mouth; the masseter and neck muscles are contracted.",
+      items: I([
+        ["This is trismus (lockjaw).", true, "p.136."],
+        ["The toxin blocks release of glycine and GABA.", true, "p.136."],
+        ["The patient loses consciousness during spasms.", false, "Conscious, anxious and fearful (p.137)."],
+        ["Dental, parapharyngeal or retropharyngeal abscess is a differential.", true, "p.137; also hypocalcaemia, rabies, brainstem encephalitis."],
+        ["CSF examination is needed to confirm the diagnosis.", false, "Diagnosis is clinical; EEG, CSF and EMG are normal (p.137)."],
+      ]),
+      explain: "The fixed 'smile' of facial spasm is risus sardonicus (outside the slide). Incubation 2-14 days (p.136); under 7 days is a poor sign (p.138)." },
+
+    { topic: "Picture: measles complication", src: "p.131 + outside the slide", img: F("Noma_(cancrum_oris)_case_(PLoS).jpg"),
+      credit: "Destructive perioral lesion of noma (cancrum oris). PLoS, CC BY 2.5, via Wikimedia Commons. An adult; noma usually begins in malnourished young children.",
+      stem: "Destruction of the lips and cheek that started as a mouth ulcer after an illness with rash in a malnourished child.",
+      items: I([
+        ["This is noma (cancrum oris).", true, "Outside the slide."],
+        ["Measles and malnutrition are major predisposing factors.", true, "Outside the slide; measles causes GIT and mouth complications (p.131)."],
+        ["It begins as an ulcer of the gum.", true, "Outside the slide: acute necrotising gingivitis spreads to the cheek."],
+        ["It is caused by a mixed infection with anaerobes such as Fusobacterium.", true, "Outside the slide."],
+        ["It occurs only in HIV infection.", false, "HIV is a risk, but measles and malnutrition are the classic setting."],
+      ]),
+      explain: "Treatment: penicillin and metronidazole, nutrition, mouth care, then reconstructive surgery. Prevention: measles vaccine, nutrition." },
+
+    { topic: "Picture: measles complication", src: "p.131 + outside the slide", img: F("Bitot.jpg"),
+      credit: "Bitot's spots from vitamin A deficiency. CDC/Nutrition Program, public domain, via Wikimedia Commons.",
+      stem: "A child recovering from measles has these foamy white patches on the eye and cannot see well at dusk.",
+      items: I([
+        ["These are Bitot's spots from vitamin A deficiency.", true, "Outside the slide."],
+        ["Measles can lead to blindness.", true, "p.131."],
+        ["Bitot's spots lie on the cornea.", false, "On the bulbar CONJUNCTIVA, usually on the temporal side."],
+        ["Night blindness is an early symptom of vitamin A deficiency.", true, "Outside the slide."],
+        ["Vitamin A should be given to children with measles.", true, "It reduces morbidity and mortality (p.131, standard WHO dosing outside the slide)."],
+      ]),
+      explain: "Xerophthalmia stages: night blindness, conjunctival xerosis, Bitot's spots, corneal xerosis, ulcer, keratomalacia. Vitamin A in measles: 2 doses on consecutive days." },
   ]
 }]);
 })();
@@ -8759,6 +8854,178 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
         ["A fever in a Nigerian child returning from Britain after 3 months rules out malaria because he was born abroad.", false, "Non-immune: malaria (and meningitis) must still be considered; a positive film does not exclude meningitis (past question paed.15)."],
       ]),
       explain: "Health education: early diagnosis and treatment, adequate doses, ITNs, community mobilisation (p.149-150). In a convulsing febrile child, consider cerebral malaria, meningitis, hypoglycaemia and simple febrile convulsion together." },
+  ]
+}]);
+})();
+
+</script>
+<script>
+// Paediatrics · True/False (5 statements per stem, −½ per wrong) · Infectious diseases 6: past-paper drill on measles, diphtheria, pertussis, tetanus.
+// Each stem is modelled on a real past question (number in src). Keys are checked against slides p.128-138, NOT the compilation's
+// unverified answers; statements outside the slide are standard teaching and listed in pa-pages.js.
+(function(){
+const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
+window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
+  id: "pa-tf-id-6",
+  subject: "Paediatrics",
+  group: "Infectious diseases",
+  type: "tf",
+  title: "Paediatrics T/F · Past-paper drill: measles, diphtheria, pertussis, tetanus (14 stems)",
+  negativeMarking: true,
+  questions: [
+    { topic: "Measles", src: "p.129-131; past 2000.14, 2k19.47",
+      stem: "Concerning measles:",
+      items: I([
+        ["Koplik spots are diagnostic.", true, "Pathognomonic (p.129-130)."],
+        ["The fever falls when the rash appears.", false, "There is an ABRUPT RISE in temperature with the rash (p.130). Fever falling as the rash appears is roseola (p.130)."],
+        ["Laryngotracheobronchitis (croup) is a complication.", true, "p.131."],
+        ["Stevens-Johnson syndrome is a differential diagnosis.", true, "Outside the slide: SJS is a drug reaction with rash and red eyes; the slide lists drug reaction as a differential (p.130)."],
+        ["Parenteral drugs are contraindicated in the acute phase.", false, "No such rule; treat complications as needed (outside the slide)."],
+      ]),
+      explain: "Remember the timeline: incubation 10-14 days, prodrome (3 Cs + Koplik spots), then rash with a rise in fever, starting behind the ears (p.129-130)." },
+
+    { topic: "Measles", src: "p.128-131; past paed.684, 754, 810",
+      stem: "Measles:",
+      items: I([
+        ["It is confined to children of low socio-economic class.", false, "It is worldwide; overcrowding and malnutrition are risk factors, not limits (p.128)."],
+        ["The typical rash appears on the 2nd day of fever.", false, "After a prodrome of several days (p.129-130); the rash usually comes around day 4."],
+        ["Koplik spots are best seen on the pharyngeal mucosa.", false, "Buccal mucosa opposite the lower molars, and the palate (p.129)."],
+        ["Encephalitis is a common complication.", false, "About 2 per 1,000 cases (p.131): serious but not common."],
+        ["Second attacks are very uncommon.", true, "Natural infection gives lifelong immunity; one antigenic type (p.128, 131)."],
+      ]),
+      explain: "Past-paper trap words: 'confined', 'pharyngeal', 'common'. The commonest serious complication is bronchopneumonia (p.129, 131)." },
+
+    { topic: "Measles", src: "p.129-130; past paed.746, 799",
+      stem: "In measles:",
+      items: I([
+        ["Fever comes before the rash.", true, "Fever is part of the prodrome (p.129)."],
+        ["The rash is followed by desquamation.", true, "Disappears within 7-10 days (p.130)."],
+        ["Koplik spot is the hallmark of diagnosis.", true, "Pathognomonic (p.129)."],
+        ["The incubation period is 2 days.", false, "10-14 days (p.128-129)."],
+        ["Diagnosis is mainly clinical, using the WHO case definition.", true, "Fever over 38°C, non-vesicular maculopapular rash and at least one of cough, coryza, conjunctivitis (p.130)."],
+      ]),
+      explain: "Lab confirmation when needed: measles IgM, rising IgG, virus isolation from nasopharynx or urine (p.130). FBC: leucopenia with relative lymphocytosis." },
+
+    { topic: "Measles", src: "p.128, 132; past paed.704, 712",
+      stem: "A child on the ward develops measles. Appropriate actions include:",
+      items: I([
+        ["Close the ward to all admissions for one week.", false, "Not needed; isolate the case and protect contacts."],
+        ["Actively immunise the other children against measles.", true, "Outside the slide: vaccine within 72 hours of exposure can prevent disease."],
+        ["Give immune globulin to contacts who have neither been immunised nor had measles.", true, "Slide p.132: immune serum globulin within 5 days of exposure."],
+        ["Forbid the parents from visiting until the rash has gone.", false, "Not necessary or humane."],
+        ["Give prophylactic antibiotics to all contacts at home.", false, "Antibiotics do not prevent a viral infection."],
+      ]),
+      explain: "Isolate the case: contagious from 4 days before to 5 days after the rash (p.128). Give the case vitamin A." },
+
+    { topic: "Measles", src: "p.128-131; past paed.697, 735",
+      stem: "Concerning measles:",
+      items: I([
+        ["Transmission occurs only during the rash (exanthematous) stage.", false, "Most infectious in the prodrome; 4 days before to 5 days after the rash (p.128)."],
+        ["Two antigenic types of the virus are known.", false, "Only one (p.128)."],
+        ["Children with defective cellular immunity may develop giant cell pneumonia.", true, "Warthin-Finkeldey, often fatal (p.129)."],
+        ["Haemorrhagic measles is a recognised rare complication.", true, "p.131."],
+        ["The median age of measles infection in Nigeria is about 17 months.", true, "p.128."],
+      ]),
+      explain: "Rare complications (p.131): SSPE (about 10.8 years later), ADEM, haemorrhagic measles, purpura fulminans, hepatitis, DIC." },
+
+    { topic: "Diphtheria", src: "p.133-134; past 2k23.178, 217, 234",
+      stem: "Complications of diphtheria include:",
+      items: I([
+        ["Pulmonary haemorrhage.", false, "That is a complication of PERTUSSIS (p.135)."],
+        ["Ascending flaccid paralysis.", true, "Neuropathy 2-6 weeks later, resembling Guillain-Barré syndrome (p.133)."],
+        ["Rib fracture.", false, "Pertussis, from violent coughing (p.136)."],
+        ["Shock (circulatory collapse).", true, "From cardiac toxicity 1-2 weeks after onset (p.133)."],
+        ["Asphyxia.", true, "Laryngeal diphtheria: risk of suffocation (p.133)."],
+      ]),
+      explain: "Diphtheria complications by system: airway (obstruction), heart (myocarditis, arrhythmia, heart block, collapse at 1-2 weeks), nerves (2-6 weeks), kidney (renal failure) (p.133)." },
+
+    { topic: "Diphtheria", src: "p.132-134; past 2k20-2k2.20, paed.795, 807",
+      stem: "Concerning diphtheria:",
+      items: I([
+        ["The pseudomembrane is its hallmark.", true, "p.133."],
+        ["Age under 4 years carries a poorer prognosis.", true, "Respiratory obstruction (p.134)."],
+        ["It is caused by a Gram-negative pleomorphic coccobacillus.", false, "That describes Bordetella pertussis. Diphtheria: Gram-positive non-sporulating bacillus (p.132)."],
+        ["Recovery from infection confers lifelong immunity.", false, "Give toxoid after recovery (p.134)."],
+        ["A third-generation cephalosporin is the antibiotic of choice.", false, "Penicillin or erythromycin for 14 days, plus antitoxin (p.134)."],
+      ]),
+      explain: "Diagnosis: clinical, culture on tellurite (black colonies), metachromatic granules on stain, PCR for the toxin gene (p.133). Treat carriers and unimmunised contacts for 7 days (p.134)." },
+
+    { topic: "Pertussis", src: "p.134-135; past paed.900, 975, 1445, 1551",
+      stem: "Pertussis:",
+      items: I([
+        ["Young infants are not reliably protected by transplacental antibody, even if the mother had pertussis.", true, "Outside the slide; infants under 3 months are the worst affected (p.135)."],
+        ["The cough lasts at least 3 months.", false, "Phases total roughly 6-12 weeks ('100-day cough'); 'at least 3 months' is wrong (p.135)."],
+        ["Epistaxis and subconjunctival haemorrhage may complicate the illness.", true, "p.135."],
+        ["Reactivation of an old TB focus may occur.", true, "Outside the slide: classic teaching for pertussis (and measles)."],
+        ["The chest X-ray is pathognomonic.", false, "Not pathognomonic (p.135)."],
+      ]),
+      explain: "Case definition: cough over 14 days plus one of paroxysms, whoop or post-tussive vomiting (p.135)." },
+
+    { topic: "Pertussis", src: "p.134-136; past paed.676, 1472, 1447",
+      stem: "Common features of whooping cough include:",
+      items: I([
+        ["An incubation period of 14-21 days.", false, "3-12 days (p.135)."],
+        ["Infectivity in the catarrhal and early paroxysmal stages.", true, "Outside the slide, standard teaching."],
+        ["High mortality in every age group.", false, "Mortality is highest in young infants (apnoea)."],
+        ["It is an important cause of malnutrition (marasmus).", true, "Post-tussive vomiting; malnutrition is a slide complication (p.136)."],
+        ["Overcrowding and poor ventilation are risk factors.", true, "p.134."],
+      ]),
+      explain: "Peak age 1-5 years; spread by droplets; source is adults with subclinical infection; no chronic carrier state (p.134)." },
+
+    { topic: "Pertussis", src: "p.135-136; past paed.682, 766, 779",
+      stem: "Recognised complications of pertussis include:",
+      items: I([
+        ["Atelectasis.", true, "Outside the slide; mucus plugging."],
+        ["Bronchiectasis.", true, "Outside the slide; a long-term lung sequel."],
+        ["Protein-energy malnutrition.", true, "p.136."],
+        ["Intracerebral haemorrhage.", true, "Intracranial and subdural haemorrhage (p.135)."],
+        ["Splenic rupture.", false, "Not a complication of pertussis."],
+      ]),
+      explain: "Group them: lungs (pneumonia, atelectasis, bronchiectasis), pressure effects (haemorrhages, hernias, rib fracture, incontinence), brain (seizures, encephalopathy), nutrition (p.135-136)." },
+
+    { topic: "Tetanus", src: "p.136-137; past 2017.25, 2k17-2k2.433, paed.764",
+      stem: "In a patient with tetanus:",
+      items: I([
+        ["Autonomic disturbances usually start 2-4 weeks after the first spasm.", false, "Usually within the first week, at the height of the illness (outside the slide)."],
+        ["Active immunisation with toxoid stops the illness from getting worse.", false, "Toxoid takes weeks to work; it is given for future protection."],
+        ["Tetanus immunoglobulin neutralises toxin that is not yet bound.", true, "It cannot reverse toxin already in the nerves (p.137)."],
+        ["The diagnosis is clinical.", true, "EEG, CSF and EMG are normal (p.137)."],
+        ["Recovery does not confer lifelong immunity.", true, "So give the full toxoid course (outside the slide)."],
+      ]),
+      explain: "Management in four aims: neutralise toxin (TIG or ATS), kill organisms (penicillin or metronidazole), control spasms (diazepam), support (quiet dark room, fluids, nutrition, wound care) (p.137)." },
+
+    { topic: "Tetanus", src: "p.137; past paed.701, 777, 822, 849",
+      stem: "Potential complications of tetanus include:",
+      items: I([
+        ["Hypertension.", true, "Autonomic overactivity: labile hypertension (p.137)."],
+        ["Vertebral fracture.", true, "Outside the slide: violent spasms."],
+        ["Ileus.", true, "Outside the slide."],
+        ["Retention of urine.", true, "p.137."],
+        ["Myositis ossificans.", true, "Outside the slide."],
+      ]),
+      explain: "This past question is all true. Also: aspiration pneumonia, laryngospasm, arrhythmia, fractures." },
+
+    { topic: "Neonatal tetanus", src: "p.137-138; past paed.718, 812, 843, 899",
+      stem: "Neonatal tetanus:",
+      items: I([
+        ["The commonest portal of entry is the umbilicus.", true, "Unhygienic cord care (p.137)."],
+        ["The earlier the onset, the worse the prognosis.", true, "Incubation under 7 days and onset under 48 hours are poor signs (p.138)."],
+        ["The most important clinical feature is convulsion.", false, "These are tetanic SPASMS in a conscious baby; refusal to suck is the classic first feature (p.137)."],
+        ["Immunising the mother in pregnancy reduces its incidence.", true, "Seen in infants of unimmunised mothers (p.137)."],
+        ["Onset is usually in the 4th week of life.", false, "Usually the first 2 weeks, about day 7."],
+      ]),
+      explain: "Neonatal TIG dose is 500 units (p.137). Prevention: tetanus toxoid for women, clean delivery and cord care." },
+
+    { topic: "Neonatal tetanus", src: "p.137; past paed.688, 771, 853, 986",
+      stem: "Features of neonatal tetanus include:",
+      items: I([
+        ["Convulsions.", false, "They are spasms with the baby conscious, not seizures (p.137)."],
+        ["Apnoeic attacks.", true, "Outside the slide: from laryngeal and respiratory muscle spasm."],
+        ["Difficulty in sucking.", true, "Refusal to suck (p.137)."],
+        ["Stiffening (rigidity) attacks.", true, "Rigidity and spasms (p.137)."],
+        ["Acquisition of lifelong immunity.", false, "No immunity after infection."],
+      ]),
+      explain: "Picture station: rigid baby, clenched fists, lockjaw. Differentials: hypocalcaemia, meningitis, neonatal seizures (p.137)." },
   ]
 }]);
 })();
