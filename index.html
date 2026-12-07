@@ -5830,6 +5830,10 @@ window.PAGE_MAP["pa-tf-onc"] = [{"pg":"p.100-101","out":[]},{"pg":"p.101-102, 10
 window.PAGE_MAP["pa-tf-id-6"] = [{"pg":"p.129-131","out":[3,4]},{"pg":"p.128-131","out":[]},{"pg":"p.128-130","out":[]},{"pg":"p.128, 132","out":[0,1,3,4]},{"pg":"p.128-131","out":[]},{"pg":"p.133, 135-136","out":[]},{"pg":"p.132-134","out":[]},{"pg":"p.135","out":[0,3]},{"pg":"p.134-136","out":[1,2]},{"pg":"p.135-136","out":[0,1,4]},{"pg":"p.137","out":[0,1,4]},{"pg":"p.137","out":[1,2,4]},{"pg":"p.137-138","out":[4]},{"pg":"p.137","out":[1,4]}];
 window.PAGE_MAP["pa-pics-id-2"] = [{"pg":"p.132-134","out":[]},{"pg":"p.133-134","out":[]},{"pg":"p.133-134","out":[]},{"pg":"p.136-137","out":[]},{"pg":"","out":[]},{"pg":"p.131","out":[0,2,3]}];
 
+// Malaria
+window.PAGE_MAP["pa-tf-mal"] = [{"pg":"p.143-144","out":[3,4]},{"pg":"p.143-144","out":[]},{"pg":"p.143-144","out":[]},{"pg":"p.143-144, 148","out":[0,2,3]},{"pg":"p.144, 149","out":[4]},{"pg":"p.144-145","out":[]},{"pg":"p.144-145","out":[]},{"pg":"p.145-146","out":[2]},{"pg":"p.146","out":[2]},{"pg":"p.142, 146-147, 149","out":[1]},{"pg":"p.143, 147-149","out":[]},{"pg":"p.148","out":[]},{"pg":"p.147","out":[]},{"pg":"p.143, 148-149","out":[]}];
+window.PAGE_MAP["pa-pics-mal"] = [{"pg":"p.146","out":[]},{"pg":"p.142, 146","out":[0,3]},{"pg":"p.142, 144","out":[3]},{"pg":"p.146-147","out":[]},{"pg":"p.142","out":[]},{"pg":"p.149-150","out":[4]}];
+
 </script>
 <script>
 // Paediatrics · Picture test (picture + 5 True/False, negative marking −½) · Congenital heart disease.
@@ -6516,6 +6520,96 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
         ["Polio can be cured by antibiotics.", false, "No specific treatment; prevention by vaccine."],
       ]),
       explain: "Polio emergence in an IDP camp was a past social-paediatrics essay (cohort-n.1): discuss the medical, psychosocial and economic effects, and the immunisation response." },
+  ]
+}]);
+})();
+
+</script>
+<script>
+// Paediatrics · Picture test (picture + 5 True/False, −½ per wrong) · Malaria. Real images from Wikimedia Commons (linked live). Slides p.139-150.
+(function(){
+const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
+const F=n=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+n+"?width=720";
+window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
+  id: "pa-pics-mal",
+  subject: "Paediatrics",
+  group: "Malaria",
+  type: "pics",
+  title: "Paediatrics Picture test · Malaria (6 pictures)",
+  negativeMarking: true,
+  secPerQ: 90,
+  questions: [
+    { topic: "Picture: thick film", src: "p.146", img: F("P._falciparum_thick_smear_with_ring_forms.jpg"),
+      credit: "Giemsa thick smear with P. falciparum ring forms. Jenkayaks, CC BY-SA 3.0, via Wikimedia Commons.",
+      stem: "A Giemsa-stained film from a febrile 3-year-old.",
+      items: I([
+        ["This is a thick film: red cells are lysed and parasites lie in a thick layer.", true, "p.146."],
+        ["A thick film identifies the species.", false, "Thin film identifies species; thick film shows the degree of parasitisation (p.146)."],
+        ["Density is counted against 200 white cells, assuming 8,000 WBC/µl.", true, "p.146."],
+        ["A single negative film excludes malaria.", false, "Repeat smears may be needed (p.146)."],
+        ["The film is best taken after a febrile paroxysm.", true, "p.146."],
+      ]),
+      explain: "Station: name the film, the stain (Giemsa), the stage (ring forms), the species, then the drug." },
+
+    { topic: "Picture: gametocyte", src: "p.142, 146", img: F("Plasmodium_falciparum_macrogametocyte_5942_lores.jpg"),
+      credit: "P. falciparum gametocyte, Giemsa stain. CDC/Steven Glenn, public domain, via Wikimedia Commons.",
+      stem: "A crescent (banana-shaped) form on a thin film.",
+      items: I([
+        ["This crescentic form is a P. falciparum gametocyte.", true, "Outside the slide's words; the crescent is typical of falciparum."],
+        ["Gametocytes cause the symptoms of malaria.", false, "No disease is associated with gametocytes (p.142)."],
+        ["Gametocytes are taken up by the mosquito during a blood meal.", true, "The sexual cycle (sporogony) happens in the mosquito (p.142)."],
+        ["Finding gametocytes is essential to diagnose cerebral malaria.", false, "Asexual parasitaemia is needed, not gametocytes (past paper paed.689)."],
+        ["Gametocytes are included when parasite density is counted.", true, "Sexual and asexual forms are counted together (p.146)."],
+      ]),
+      explain: "Primaquine (single low dose) kills gametocytes and stops transmission (outside the slide)." },
+
+    { topic: "Picture: schizonts", src: "p.142, 144", img: F("Thick_blood_film_with_Plasmodium_falciparum_rings_and_schizonts.png"),
+      credit: "Thick film with P. falciparum rings and schizonts. Lwin KM et al., cropped by Mikael Häggström, CC BY 2.0, via Wikimedia Commons.",
+      stem: "Rings and schizonts on the film of a very ill child.",
+      items: I([
+        ["Symptoms start when mature schizonts rupture red cells.", true, "p.142."],
+        ["Synchronous red cell lysis causes the fever paroxysms.", true, "p.142."],
+        ["P. falciparum often gives a continuous fever rather than regular paroxysms.", true, "p.142."],
+        ["Mature falciparum schizonts in peripheral blood suggest heavy infection and severity.", true, "Outside the slide: mature forms normally sequester in deep vessels (p.144)."],
+        ["P. malariae has a 48-hour cycle.", false, "72 hours; vivax and ovale are 48 hours (p.142)."],
+      ]),
+      explain: "Life cycle: exoerythrocytic (liver), erythrocytic (blood, causes illness), sporogony (mosquito) (p.142)." },
+
+    { topic: "Picture: RDT", src: "p.146-147", img: F("Malaria_rapid_diagnostic_test.jpg"),
+      credit: "Performing a malaria rapid diagnostic test. Nicole Schiegg/USAID, public domain, via Wikimedia Commons.",
+      stem: "A test being done at the bedside for a febrile patient.",
+      items: I([
+        ["This is a malaria rapid diagnostic test.", true, "p.146."],
+        ["It detects parasite antigen.", true, "p.146."],
+        ["Blood goes in the sample well and buffer in the buffer well.", true, "p.147."],
+        ["It gives the parasite density.", false, "No count; use a thick film for density (p.146)."],
+        ["The strip inside is made of filter paper and nitrocellulose.", true, "p.146."],
+      ]),
+      explain: "Other non-microscopic tests: PCR and antibody detection (p.146)." },
+
+    { topic: "Picture: vector", src: "p.142", img: F("Anopheles_gambiae_mosquito_feeding_1354.p_lores.jpg"),
+      credit: "Anopheles gambiae feeding. CDC/James Gathany, public domain, via Wikimedia Commons.",
+      stem: "The insect shown is feeding on human skin.",
+      items: I([
+        ["This is an Anopheles mosquito.", true, "p.142."],
+        ["Only the female transmits malaria.", true, "p.142."],
+        ["The sexual phase of the parasite cycle happens in the mosquito.", true, "Sporogony (p.142)."],
+        ["Holoendemic areas have spleen and parasite rates constantly above 70%.", true, "p.142."],
+        ["Transmission in endemic areas is always seasonal.", false, "Year-round or seasonal (p.142)."],
+      ]),
+      explain: "Endemicity by spleen rate: hypo 1-10%, meso 11-50%, hyper over 50% but under 70%, holo over 70% (p.142)." },
+
+    { topic: "Picture: prevention", src: "p.149-150", img: F("Malaria_prevention-Insecticide_treated_bed_net-PMI.jpg"),
+      credit: "Mother and child with an insecticide-treated net, Tanzania. President's Malaria Initiative, public domain, via Wikimedia Commons.",
+      stem: "A mother and child with this item after a health talk.",
+      items: I([
+        ["This is an insecticide-treated net (ITN).", true, "p.149."],
+        ["ITNs are a key personal protection measure.", true, "p.149."],
+        ["Health education stresses early diagnosis and prompt treatment.", true, "p.149."],
+        ["Community health workers can follow up patients.", true, "p.150."],
+        ["Chemoprophylaxis should be given to every Nigerian child under 5.", false, "Not a slide recommendation; prevention rests on ITNs, prompt treatment and, where available, the malaria vaccine."],
+      ]),
+      explain: "Social paediatrics angle: poverty, housing, screening, ITN use, community mobilisation (p.149-150)." },
   ]
 }]);
 })();
@@ -8751,7 +8845,7 @@ const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
 window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
   id: "pa-tf-id-5",
   subject: "Paediatrics",
-  group: "Infectious diseases",
+  group: "Malaria",
   type: "tf",
   title: "Paediatrics T/F · Infectious diseases 5: malaria (9 stems)",
   negativeMarking: true,
@@ -9026,6 +9120,177 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
         ["Acquisition of lifelong immunity.", false, "No immunity after infection."],
       ]),
       explain: "Picture station: rigid baby, clenched fists, lockjaw. Differentials: hypocalcaemia, meningitis, neonatal seizures (p.137)." },
+  ]
+}]);
+})();
+
+</script>
+<script>
+// Paediatrics · True/False (5 statements per stem, −½ per wrong) · Malaria: past-paper drill (severe and cerebral malaria, diagnosis, treatment).
+// Stems modelled on real past questions (numbers in src); keys checked against slides p.139-150, not the compilation's unverified answers.
+(function(){
+const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
+window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
+  id: "pa-tf-mal",
+  subject: "Paediatrics",
+  group: "Malaria",
+  type: "tf",
+  title: "Paediatrics T/F · Malaria past-paper drill: severe and cerebral malaria (14 stems)",
+  negativeMarking: true,
+  questions: [
+    { topic: "Severe malaria: features", src: "p.143-144; past 2k20-2k2.13, paed.784",
+      stem: "The following findings are consistent with severe malaria:",
+      items: I([
+        ["Inability to feed or drink.", true, "Prostration includes inability to drink spontaneously (p.144)."],
+        ["A single seizure.", false, "Repeated generalised convulsions: 3 or more in 24 hours on the slide (p.143)."],
+        ["Passage of dark (cola-coloured) urine.", true, "Macroscopic haemoglobinuria (p.144)."],
+        ["Oxygen saturation of 90%.", true, "Outside the slide: SpO2 below 92% signals respiratory distress (WHO); the slide lists pulmonary oedema/ARDS (p.143)."],
+        ["A platelet count of 120,000/mm³.", false, "Mild thrombocytopenia is common in all malaria and is not a severity criterion."],
+      ]),
+      explain: "Severe features fall into: brain (coma, impaired consciousness, convulsions, prostration), blood (anaemia, bleeding, haemoglobinuria, jaundice), metabolism (hypoglycaemia, acidosis, hyperparasitaemia, hyperpyrexia), organs (kidney, lungs, shock) (p.143-144)." },
+
+    { topic: "Severe malaria: features", src: "p.143-144; past paed.772, 2k17-2k2.432",
+      stem: "Features of severe malaria include:",
+      items: I([
+        ["Two seizures in 24 hours.", false, "The slide says 3 or more (p.143). Newer WHO criteria use more than 2, so read the stem carefully."],
+        ["Acute kidney injury.", true, "Urine below 12 ml/kg/24 h in children, creatinine above 265 µmol/L (p.143)."],
+        ["Haemoglobin below 5 g/dl.", true, "Or haematocrit below 15% (p.143)."],
+        ["Red cells in the urine (haematuria).", false, "The feature is haemoglobinuria from haemolysis, not red cells (p.144)."],
+        ["Inability to sit upright in a child who could do so before.", true, "Prostration (p.144)."],
+      ]),
+      explain: "Classic trap: haemoglobinuria (pigment, dark urine, no red cells) versus haematuria (red cells)." },
+
+    { topic: "Severe malaria: lab criteria", src: "p.143-144; past 2017.32",
+      stem: "Laboratory criteria of severe malaria include:",
+      items: I([
+        ["More than 5% parasitised red cells or more than 250,000 parasites/µl.", true, "Hyperparasitaemia (p.144)."],
+        ["A count of 150,000 parasites/µl on its own.", false, "Below the 250,000/µl threshold (p.144); judge by the clinical features."],
+        ["Serum bicarbonate of 25 mmol/L.", false, "Normal. Acidosis is bicarbonate below 15 mmol/L or pH below 7.25 (p.144)."],
+        ["Whole-blood glucose below 2.2 mmol/L.", true, "Hypoglycaemia (p.143)."],
+        ["Total bilirubin above 43 µmol/L (2.5 mg/dl).", true, "Hyperbilirubinaemia (p.144)."],
+      ]),
+      explain: "Numbers to know: Hb under 5, glucose under 2.2, bicarbonate under 15, pH under 7.25, temp over 40, parasites over 250,000 or 5%, bilirubin over 43, creatinine over 265 (p.143-144)." },
+
+    { topic: "Cerebral malaria", src: "p.143-144; past paed.689, 702",
+      stem: "Cerebral malaria in Ibadan:",
+      items: I([
+        ["Hypoglycaemia is an index of poor prognosis.", true, "Outside the slide's words but standard; check glucose in every comatose child (p.143, 147)."],
+        ["Quinine is now the drug of first choice.", false, "IV artesunate is (p.148). Old past-paper keys say quinine: answer by the current slide."],
+        ["Demonstration of crescentic gametocytes is essential for diagnosis.", false, "Diagnosis needs asexual P. falciparum parasitaemia; gametocytes are not needed."],
+        ["Dexamethasone improves the chances of survival.", false, "Steroids worsen outcome (outside the slide)."],
+        ["It requires unrousable coma with P. falciparum parasitaemia and no other cause of coma.", true, "p.144."],
+      ]),
+      explain: "Cerebral malaria = falciparum parasitaemia + unrousable coma (Blantyre under 3, GCS under 11) + no other cause, persisting over 30 minutes after a convulsion (p.143-144)." },
+
+    { topic: "Cerebral malaria", src: "p.144, 147, 149; past paed.825, 851, 1270",
+      stem: "In cerebral malaria:",
+      items: I([
+        ["Unrousable coma is a Blantyre coma score below 3 in children.", true, "p.144."],
+        ["Metabolic alkalosis is common.", false, "ACIDOSIS is common (p.144)."],
+        ["Hypoglycaemia is common.", true, "From the disease, reduced gluconeogenesis and quinine (p.144)."],
+        ["Cortical blindness, deafness or other deficits may persist after recovery.", true, "Hence assess vision and hearing at recovery (p.149)."],
+        ["Retinal haemorrhages (malarial retinopathy) may be seen.", true, "Outside the slide; supports the diagnosis."],
+      ]),
+      explain: "Past question asks 'uncommon features': metabolic alkalosis is the odd one out. Sequelae: epilepsy, blindness, hemiplegia, learning problems." },
+
+    { topic: "Pathogenesis", src: "p.144-145; past paed.757, 2k17-2k2.434, 435",
+      stem: "Causes of anaemia in severe malaria include:",
+      items: I([
+        ["Haemolysis of parasitised red cells.", true, "p.145."],
+        ["Immune-mediated destruction of non-parasitised red cells.", true, "Phagocytosis of uninfected cells; autoimmune haemolysis (p.145)."],
+        ["Cytokine (TNF)-induced suppression of red cell production.", true, "Dyserythropoiesis and ineffective erythropoiesis (p.144-145)."],
+        ["Massive intravascular haemolysis with haemoglobinuria.", true, "p.145."],
+        ["Iron deficiency as the only cause.", false, "It is multifactorial (p.145)."],
+      ]),
+      explain: "Sequestration (red cells sticking in brain vessels) explains coma more than anaemia (p.144-145)." },
+
+    { topic: "Pathogenesis", src: "p.144-146",
+      stem: "Pathogenesis of severe falciparum malaria:",
+      items: I([
+        ["P. falciparum invades red cells of all ages, giving heavy parasitaemia.", true, "p.144."],
+        ["P. vivax parasitaemia is often 20-30%.", false, "Vivax rarely exceeds 2%; falciparum can reach 20-30% (p.144)."],
+        ["Cytoadherence and rosetting cause sequestration in deep vessels of brain, lung, kidney and placenta.", true, "p.144-145."],
+        ["Infected red cells become more deformable.", false, "They become more RIGID and adhesive (p.144-145)."],
+        ["Excess cytokines reduce gluconeogenesis, causing hypoglycaemia.", true, "p.144."],
+      ]),
+      explain: "Six factors (p.144): parasite biomass, toxins and inflammation, cytoadherence/rosetting/sequestration, rigid fragile red cells, endothelial injury, altered coagulation." },
+
+    { topic: "Risk and protection", src: "p.145-146; past paed.641, 703, 785",
+      stem: "Concerning protection and risk in malaria:",
+      items: I([
+        ["Sickle cell trait protects against severe malaria.", true, "p.146."],
+        ["Haemoglobin F is protective.", true, "p.146."],
+        ["G6PD deficiency and ovalocytosis give some protection.", true, "Outside the slide."],
+        ["Primigravidae in the second half of pregnancy are at increased risk.", true, "p.145."],
+        ["Adults in endemic areas are more susceptible than young children.", false, "Less susceptible: acquired immunity (p.146)."],
+      ]),
+      explain: "High risk (p.145-146): under-5s, pregnancy, immunosuppression, splenectomy, non-immune travellers, organ failure, displaced persons." },
+
+    { topic: "Diagnosis", src: "p.146; past 2k23.219, 2k20-2k2.18",
+      stem: "Blood film for malaria parasites:",
+      items: I([
+        ["A Giemsa-stained thick film is used for routine diagnosis.", true, "The thick film shows the degree of parasitisation (p.146)."],
+        ["Species are usually identified on the thick film.", false, "On the THIN film (p.146)."],
+        ["Giemsa stock is diluted with methanol.", false, "Outside the slide: it is diluted with buffered water (pH 7.2); methanol FIXES the thin film."],
+        ["Parasite density is counted against 200 white cells.", true, "In 100 fields, assuming 8,000 WBC/µl (p.146)."],
+        ["Both sexual and asexual forms are counted together.", true, "p.146."],
+      ]),
+      explain: "Density = parasites counted ÷ 200 × 8,000 = parasites/µl (p.146). Best taken after a febrile paroxysm; repeat if negative." },
+
+    { topic: "Diagnosis", src: "p.146-147; past 2k17-2k2.429, 2017.104",
+      stem: "Concerning parasite counts and tests in severe malaria:",
+      items: I([
+        ["The presence of gametocytes indicates severe malaria.", false, "Gametocytes cause no disease (p.142) and do not mark severity."],
+        ["A rapid diagnostic test should always replace the blood film.", false, "RDTs give no parasite count; the film is still needed to monitor treatment."],
+        ["The parasite count helps management.", true, "Daily smear; if still high after 2-3 days, review the dose (p.149)."],
+        ["A single negative film excludes malaria.", false, "Repeat smears may be needed (p.146)."],
+        ["RDTs detect parasite antigen on a nitrocellulose strip.", true, "p.146-147."],
+      ]),
+      explain: "Non-microscopic tests: RDT, PCR, antibody tests (p.146)." },
+
+    { topic: "Treatment", src: "p.147-148; past 2000.13",
+      stem: "Concerning treatment of malaria:",
+      items: I([
+        ["Artesunate alone is the second-line drug for uncomplicated malaria.", false, "ACTs are first line; never artemisinin alone for uncomplicated malaria (p.147)."],
+        ["IV artesunate is the treatment of choice for severe malaria.", true, "p.148."],
+        ["Oral quinine is the drug of choice in cerebral malaria.", false, "A comatose child needs parenteral treatment: IV artesunate (p.148)."],
+        ["Acute renal failure is a known complication.", true, "p.143, 149."],
+        ["Parenteral treatment is given for at least 24 hours before switching to oral ACT.", true, "p.148."],
+      ]),
+      explain: "Artesunate: 2.4 mg/kg (3 mg/kg if under 20 kg) at 0, 12, 24 h, then daily; then a full 3-day ACT (p.148)." },
+
+    { topic: "Treatment", src: "p.148",
+      stem: "Alternatives to IV artesunate in severe malaria:",
+      items: I([
+        ["IM artemether 3.2 mg/kg on day 1, then 1.6 mg/kg daily.", true, "p.148."],
+        ["IV quinine loading dose of 20 mg/kg salt over 4 hours.", true, "In 10 ml/kg of dextrose-saline (p.148)."],
+        ["The quinine loading dose is given as an IV bolus.", false, "Never as a bolus: infuse over 4 hours (p.148)."],
+        ["IV quinine maintenance is 10 mg/kg salt every 12 hours, starting 12 hours after the loading dose.", true, "p.148."],
+        ["IM quinine can be used when IV access is impossible.", true, "20 mg/kg diluted to 60-100 mg/ml, divided sites (p.148)."],
+      ]),
+      explain: "Quinine causes hypoglycaemia (it stimulates insulin release), so monitor glucose (p.149)." },
+
+    { topic: "Urgent and supportive care", src: "p.147-149",
+      stem: "Urgent care of a convulsing child with severe malaria:",
+      items: I([
+        ["Rectal diazepam 0.5 mg/kg is given.", true, "p.147."],
+        ["IM paraldehyde 0.1 ml/kg is an alternative.", true, "p.147."],
+        ["IM phenobarbitone 10-15 mg/kg is given if convulsions continue.", true, "p.147."],
+        ["Hypoglycaemia is corrected with 0.5 ml/kg of 50% dextrose diluted to 10-15%.", true, "p.147."],
+        ["Convulsions in malaria are always caused by cerebral malaria.", false, "Also hypoglycaemia and fever: correct both (p.147)."],
+      ]),
+      explain: "Unconscious child: airway, side position, suction, NG tube, IV line, glucose (p.147)." },
+
+    { topic: "Urgent and supportive care", src: "p.143, 148-149",
+      stem: "Complications of severe malaria and their management:",
+      items: I([
+        ["Renal failure: 20 ml/kg saline if dry, a furosemide challenge, a catheter, and dialysis if no urine in 24 hours.", true, "p.149."],
+        ["Pulmonary oedema: prop up, oxygen, furosemide 2-4 mg/kg IV.", true, "p.148-149."],
+        ["Algid malaria means circulatory collapse.", true, "Systolic BP below 50 mmHg at 1-5 years (p.143)."],
+        ["Bleeding: transfuse screened fresh whole blood.", true, "p.149."],
+        ["Vital signs need checking only once a day.", false, "At least 6-hourly, more often at first (p.149)."],
+      ]),
+      explain: "Monitor: vitals 6-hourly, strict input/output, consciousness, glucose, Hb, daily parasite count (p.149)." },
   ]
 }]);
 })();
@@ -10120,7 +10385,7 @@ banks.forEach(b=>{const m=PM[b.id]; if(m&&b.questions) b.questions.forEach((q,i)
 const GROUPS=["Menstrual disorders & DUB","Amenorrhoea & PCOS","Abortion","Ectopic pregnancy","Antepartum haemorrhage","Hypertension in pregnancy","Labour & the partograph","Family planning","Infertility","Fibroids & endometriosis","Anaemia in pregnancy","Postpartum haemorrhage & oxytocics"];
 const COMING=["Antenatal care & booking","Gynaecological cancers","Genital infections & STIs","Prolapse & fistulae","Instruments & imaging (picture test)"];
 let curGroup=null;
-const PGROUPS=["Paediatric endocrinology","Infectious diseases","Pulmonology","Rheumatic fever & endocarditis","Neonatal jaundice","Nephrotic syndrome & AGN","Acute diarrhoea & dehydration","Sickle cell disease","Febrile seizures & epilepsy","Congenital heart disease & heart failure","Meningitis & encephalitis","Childhood tumours"];
+const PGROUPS=["Paediatric endocrinology","Infectious diseases","Pulmonology","Rheumatic fever & endocarditis","Neonatal jaundice","Nephrotic syndrome & AGN","Acute diarrhoea & dehydration","Sickle cell disease","Febrile seizures & epilepsy","Congenital heart disease & heart failure","Meningitis & encephalitis","Childhood tumours","Malaria"];
 const PCOMING=["Neonatology","Nutrition & malnutrition","Nephrology","Neurology","Gastroenterology"];
 const TYPE_LABEL={cards:"Flashcards",mcq:"Multiple choice",essay:"Essays",fillgap:"Fill in the gap",tf:"True / False (5 stems each, negative marking)",pics:"Picture test (5 True / False per picture)"};
 const TYPE_ORDER=["cards","mcq","tf","pics","fillgap","essay"];
