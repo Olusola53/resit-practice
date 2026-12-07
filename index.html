@@ -5834,6 +5834,12 @@ window.PAGE_MAP["pa-pics-id-2"] = [{"pg":"p.132-134","out":[]},{"pg":"p.133-134"
 window.PAGE_MAP["pa-tf-mal"] = [{"pg":"p.143-144","out":[3,4]},{"pg":"p.143-144","out":[]},{"pg":"p.143-144","out":[]},{"pg":"p.143-144, 148","out":[0,2,3]},{"pg":"p.144, 149","out":[4]},{"pg":"p.144-145","out":[]},{"pg":"p.144-145","out":[]},{"pg":"p.145-146","out":[2]},{"pg":"p.146","out":[2]},{"pg":"p.142, 146-147, 149","out":[1]},{"pg":"p.143, 147-149","out":[]},{"pg":"p.148","out":[]},{"pg":"p.147","out":[]},{"pg":"p.143, 148-149","out":[]}];
 window.PAGE_MAP["pa-pics-mal"] = [{"pg":"p.146","out":[]},{"pg":"p.142, 146","out":[0,3]},{"pg":"p.142, 144","out":[3]},{"pg":"p.146-147","out":[]},{"pg":"p.142","out":[]},{"pg":"p.149-150","out":[4]}];
 
+// Tuberculosis and HIV
+window.PAGE_MAP["pa-tf-tb"] = [{"pg":"p.153, 156-157","out":[0]},{"pg":"p.153-155","out":[4]},{"pg":"p.152-153","out":[3]},{"pg":"p.151, 153","out":[]},{"pg":"p.153-156","out":[1,3]},{"pg":"p.154-155","out":[]},{"pg":"p.157","out":[4]},{"pg":"p.153, 155","out":[4]},{"pg":"p.153-154","out":[3]},{"pg":"p.157, 279","out":[]},{"pg":"p.153-154, 157","out":[1,3]},{"pg":"p.157","out":[0,2]}];
+window.PAGE_MAP["pa-tf-hiv"] = [{"pg":"p.159-160, 163","out":[3,4]},{"pg":"p.159-160","out":[3]},{"pg":"p.163, 170-171","out":[]},{"pg":"p.163, 170-171","out":[]},{"pg":"p.170","out":[]},{"pg":"p.154, 161-162, 170","out":[0,4]},{"pg":"p.159-160, 164","out":[]},{"pg":"p.165-166","out":[0,1,3]},{"pg":"p.166-169","out":[]},{"pg":"p.168","out":[]},{"pg":"p.169-170","out":[]},{"pg":"","out":[]}];
+window.PAGE_MAP["pa-pics-tb"] = [{"pg":"p.153-154, 157","out":[]},{"pg":"p.152-155","out":[]},{"pg":"p.154-155","out":[0]},{"pg":"p.122, 125, 170","out":[0,3]},{"pg":"p.153-154","out":[0,3,4]},{"pg":"p.153-154","out":[2]}];
+window.PAGE_MAP["pa-pics-hiv"] = [{"pg":"p.161","out":[0,2,3,4]},{"pg":"p.162, 169-170","out":[]}];
+
 </script>
 <script>
 // Paediatrics · Picture test (picture + 5 True/False, negative marking −½) · Congenital heart disease.
@@ -7096,6 +7102,112 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
 
 </script>
 <script>
+// Paediatrics · Picture test (picture + 5 True/False, −½ per wrong) · TB and HIV. Real images from Wikimedia Commons (linked live).
+// Slides: TB p.151-158, TB meningitis p.279-280, HIV p.159-171. The Mantoux, miliary, scrofula, thrush, Kaposi and zoster pictures stay in pa-pics-id.js.
+(function(){
+const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
+const F=n=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+n+"?width=720";
+const tb={ id:"pa-pics-tb", subject:"Paediatrics", group:"Tuberculosis", type:"pics", negativeMarking:true, secPerQ:90,
+  title:"Paediatrics Picture test · Tuberculosis (6 pictures)",
+  questions:[
+    { topic: "Picture: Pott's disease", src: "p.153-154, 157", img: F("Extreme_deformity_in_dorsal_disease_orthopaedic_surgery_1907.jpg"),
+      credit: "Severe deformity from tuberculous (Pott's) disease of the dorsal spine. R. T. Taylor, 1907, public domain, via Wikimedia Commons.",
+      stem: "A child with this back deformity and weak, stiff legs.",
+      items: I([
+        ["This angulation of the spine is a gibbus.", true, "p.154."],
+        ["The likely cause is tuberculous osteomyelitis of the spine (Pott's disease).", true, "p.153."],
+        ["Cord compression gives lower motor neuron signs with absent reflexes.", false, "Upper motor neuron: weakness, increased reflexes (p.154)."],
+        ["Treatment lasts 12 months (2RHZE/10RH).", true, "p.157."],
+        ["Bone and joint TB appears within weeks of primary infection.", false, "Several years later (p.153)."],
+      ]),
+      explain: "Past station (paed.192, 1499): 'picture of the back of a child with gibbus'. Name it, give the cause, the neurology, the drugs and duration." },
+    { topic: "Picture: primary TB", src: "p.152, 155", img: F("Chest_x-ray_of_bilateral_hilar_adenopathy_of_primary_pulmonary_tuberculosis.jpg"),
+      credit: "Bilateral hilar adenopathy of primary pulmonary TB. Basem Abbas Al Ubaidi, CC BY 4.0, via Wikimedia Commons.",
+      stem: "The chest X-ray of a 4-year-old with cough for 3 weeks and weight loss; his uncle has a chronic cough.",
+      items: I([
+        ["Hilar lymph node enlargement is a typical finding of childhood (primary) TB.", true, "p.155."],
+        ["The primary complex is the primary focus plus the regional lymph nodes.", true, "p.152."],
+        ["Enlarged nodes can compress bronchi, causing collapse or hyperinflation.", true, "p.153, 155."],
+        ["Cavities must be present to diagnose TB in a child.", false, "Cavities are uncommon in children (p.155)."],
+        ["An HIV test is needed.", true, "For every child with TB (p.154)."],
+      ]),
+      explain: "Differentials of hilar nodes: lymphoma, sarcoidosis. Contact history with an adult with chronic cough is a key clue (p.153)." },
+    { topic: "Picture: AFB stain", src: "p.154-155", img: F("Mycobacterium_tuberculosis_Ziehl-Neelsen_stain_02.jpg"),
+      credit: "Mycobacterium tuberculosis, Ziehl-Neelsen stain, x1000. CDC/Dr George P. Kubica, public domain, via Wikimedia Commons.",
+      stem: "A stained sputum smear.",
+      items: I([
+        ["These are acid-fast bacilli stained red with Ziehl-Neelsen.", true, "Outside the slide's words; AFB microscopy p.155."],
+        ["AFB microscopy is used for monitoring treatment.", true, "p.155."],
+        ["Two sputum samples are taken: on the spot and early morning.", true, "p.155."],
+        ["A negative smear excludes TB in a child.", false, "Children are often smear-negative; use Xpert, culture and clinical diagnosis (p.154)."],
+        ["Culture is the gold standard.", true, "LJ (slow, up to 6 weeks) or MGIT (p.155)."],
+      ]),
+      explain: "Xpert MTB/RIF: one sample, result in 2 hours, detects rifampicin resistance, works on gastric aspirate; not for monitoring (p.154)." },
+    { topic: "Picture: BCG scar", src: "p.122, 125, 170", img: F("Bacillus_Calmette-Guérin_scar.JPG"),
+      credit: "BCG vaccination scar in a baby. Gzzz, CC BY-SA 4.0, via Wikimedia Commons.",
+      stem: "The left upper arm of a well infant at the clinic.",
+      items: I([
+        ["This is a BCG scar.", true, "Outside the slide's words."],
+        ["BCG is a live attenuated vaccine.", true, "p.122."],
+        ["It is given intradermally, 0.05 ml, in the left upper arm at birth.", true, "p.125."],
+        ["BCG gives 100% protection against all forms of TB.", false, "It mainly protects against severe childhood forms (miliary, meningeal)."],
+        ["BCG is withheld from a child with symptomatic HIV.", true, "p.170."],
+      ]),
+      explain: "No scar? Check the card; catch-up BCG if indicated (immunisation topic)." },
+    { topic: "Picture: erythema nodosum", src: "p.153", img: F("Erythema_nodosum_new_image.jpg"),
+      credit: "Erythema nodosum on the shins. Mohammad2018, CC BY-SA 4.0, via Wikimedia Commons.",
+      stem: "Tender red nodules on the shins of a child with fever and a recent positive tuberculin test.",
+      items: I([
+        ["This is erythema nodosum.", true, "Outside the slide's words."],
+        ["In TB it is a hypersensitivity (muco-cutaneous) reaction to the primary infection.", true, "p.153."],
+        ["Phlyctenular conjunctivitis is another hypersensitivity feature.", true, "p.153-154."],
+        ["Erythema nodosum proves active pulmonary TB.", false, "It shows hypersensitivity; streptococcal infection, drugs and other causes also give it."],
+        ["The lesions usually ulcerate and scar.", false, "They usually resolve without ulceration or scarring."],
+      ]),
+      explain: "Other causes of erythema nodosum: streptococcal sore throat, drugs (sulphonamides), sarcoidosis, inflammatory bowel disease." },
+    { topic: "Picture: phlyctenule", src: "p.153-154", img: F("Phlyctenule_VanMater1897_Fig34.jpg"),
+      credit: "Phlyctenule at the corneal margin. Van Mater, 1897, public domain, via Wikimedia Commons (a drawing).",
+      stem: "A red eye with a small white nodule at the border of the cornea in a wasted child.",
+      items: I([
+        ["This is phlyctenular conjunctivitis.", true, "p.154."],
+        ["It is a hypersensitivity reaction to tubercle protein.", true, "p.153-154 (past paper 2k17-2k2.441)."],
+        ["It is caused by direct invasion of the eye by M. tuberculosis.", false, "It is hypersensitivity, not infection of the eye."],
+        ["The child should be screened for TB.", true, "p.153-154."],
+        ["It is a feature of primary TB infection.", true, "Muco-cutaneous manifestation of primary infection (p.153)."],
+      ]),
+      explain: "Past paper 2017.75c: 'phlyctenular conjunctivitis is a feature of acute TB infection' was keyed TRUE." },
+  ]};
+const hiv={ id:"pa-pics-hiv", subject:"Paediatrics", group:"HIV", type:"pics", negativeMarking:true, secPerQ:90,
+  title:"Paediatrics Picture test · HIV (2 pictures)",
+  questions:[
+    { topic: "Picture: molluscum", src: "p.161", img: F("Molluscum_Contagiosum_2.jpg"),
+      credit: "Molluscum contagiosum. Ed Uthman MD, CC BY 2.0, via Wikimedia Commons.",
+      stem: "Widespread pearly, umbilicated papules on a 4-year-old diagnosed with HIV 2 years ago.",
+      items: I([
+        ["This is molluscum contagiosum.", true, "Outside the slide's words."],
+        ["Extensive molluscum is a WHO clinical stage 2 condition.", true, "p.161."],
+        ["It is caused by a single-stranded RNA virus.", false, "A double-stranded DNA poxvirus (past paper paed.47)."],
+        ["It can also be extensive in children with leukaemia.", true, "Any immunosuppression (past paper paed.47)."],
+        ["It improves as the immune system recovers on ART.", true, "Outside the slide."],
+      ]),
+      explain: "Other stage 2 skin signs (p.161): herpes zoster, recurrent oral ulcers, papular pruritic eruptions, fungal nail infection, extensive warts." },
+    { topic: "Picture: PCP", src: "p.161-162, 169-170", img: F("X-ray_of_cysts_in_pneumocystis_pneumonia.jpg"),
+      credit: "Pneumocystis pneumonia with cysts in an HIV patient. Allen CM et al., CC BY 4.0, via Wikimedia Commons (an adult film).",
+      stem: "The chest film of a breathless, hypoxic infant of an HIV-positive mother who never took prophylaxis.",
+      items: I([
+        ["Pneumocystis pneumonia is a WHO stage 4 condition.", true, "p.162."],
+        ["PCP peaks at 3-6 months of age.", true, "p.169."],
+        ["Treatment is high-dose co-trimoxazole for 21 days, plus steroids if severe.", true, "p.169."],
+        ["Co-trimoxazole prophylaxis starts at 6 weeks in all HIV-exposed infants.", true, "p.170."],
+        ["PCP has a low mortality in infants.", false, "Mortality is high (p.169)."],
+      ]),
+      explain: "Classic picture: a young infant, very hypoxic, few chest signs, diffuse interstitial shadowing." },
+  ]};
+window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([tb,hiv]);
+})();
+
+</script>
+<script>
 // Paediatrics · True/False (5 statements per stem, negative marking −½) · Congenital heart disease and heart failure.
 // Source: Paediatrics CS edited.pdf: CVS evaluation p.6-9, right-to-left shunts p.10-13 (Fallot, TGA, tricuspid atresia), obstructive lesions p.24-27
 // (PS, AS, coarctation). The deck has NO text on acyanotic left-to-right shunts (VSD, PDA, ASD) and the heart failure lecture (p.28-34) is image-only,
@@ -8108,6 +8220,155 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
 
 </script>
 <script>
+// Paediatrics · True/False (5 statements per stem, −½ per wrong) · HIV in children: past-paper drill.
+// Stems modelled on real past questions (numbers in src); keys checked against slides p.159-171 (2019 FMOH regimens).
+(function(){
+const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
+window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
+  id: "pa-tf-hiv",
+  subject: "Paediatrics",
+  group: "HIV",
+  type: "tf",
+  title: "Paediatrics T/F · HIV past-paper drill (12 stems)",
+  negativeMarking: true,
+  questions: [
+    { topic: "Transmission", src: "p.159-160; past paed.797, 828, 2k17-2k2.182",
+      stem: "With respect to HIV infection in children:",
+      items: I([
+        ["The commonest route of transmission is contaminated instruments.", false, "Mother-to-child transmission causes about 90% (p.159)."],
+        ["Breastfeeding is a recognised mode of transmission.", true, "p.160."],
+        ["A positive antibody test in a 7-month-old proves infection.", false, "Maternal antibody can last up to 18 months; use DNA PCR (p.163)."],
+        ["Transfusion of infected blood can transmit HIV.", true, "Standard; screen donor blood."],
+        ["Contact with faeces, urine or saliva is a usual route.", false, "Not a recognised route of transmission."],
+      ]),
+      explain: "Timing of MTCT: peripartum (labour and delivery) highest, about 60%; then in utero; breastfeeding contributes too (p.160)." },
+
+    { topic: "Transmission", src: "p.159-160; past 2k18-2k2.23, mixed-co.68, 287",
+      stem: "Mother-to-child transmission of HIV:",
+      items: I([
+        ["Transmission is highest during labour and delivery.", true, "About 60% (p.160)."],
+        ["Transmission is highest in the first trimester.", false, "p.160."],
+        ["Without intervention the risk is 35-45% in Africa.", true, "p.160."],
+        ["Every HIV-positive mother transmits HIV to her baby.", false, "Most babies are not infected, and PMTCT can bring risk below 2%."],
+        ["MTCT accounts for about 90% of paediatric HIV.", true, "p.159."],
+      ]),
+      explain: "This exact 'when is transmission highest' question has come up in at least 4 sittings: the answer is labour/delivery." },
+
+    { topic: "Diagnosis", src: "p.163, 170-171; past paed.714, 2k17-2k2.425",
+      stem: "A baby of an HIV-positive mother has a DNA PCR at 6 weeks:",
+      items: I([
+        ["Breastfeeding should be stopped.", false, "Safe breastfeeding with maternal ART (p.171)."],
+        ["Further testing is needed later (repeat PCR, antibody test at 18 months).", true, "p.163."],
+        ["Co-trimoxazole continues until infection is excluded.", true, "p.170."],
+        ["An antibody test at 18 months is part of follow-up.", true, "p.163."],
+        ["If breastfed, the final test is at least 6 weeks after breastfeeding stops.", true, "p.163."],
+      ]),
+      explain: "Under 18 months: DNA PCR (dried blood spot). 18 months and over: two different antibody tests (p.163)." },
+
+    { topic: "HIV-exposed infant", src: "p.170-171; past paed.726, 2k17-2k2.427",
+      stem: "A baby born to an HIV-positive mother:",
+      items: I([
+        ["Starts co-trimoxazole from 6 weeks.", true, "p.170."],
+        ["Current practice is to stop breastfeeding.", false, "p.171."],
+        ["Gets an antibody test at 6 weeks to diagnose infection.", false, "Antibodies are maternal; use DNA PCR (p.163)."],
+        ["Gets nevirapine (with or without zidovudine) prophylaxis from birth for 6 weeks.", true, "p.171."],
+        ["Should be treated for Pneumocystis pneumonia at birth.", false, "PCP prophylaxis, not treatment, from 6 weeks (p.170)."],
+      ]),
+      explain: "PMTCT prongs: prevent HIV in women, prevent unintended pregnancy, ART for pregnant women, care for mother and baby (p.171)." },
+
+    { topic: "Immunisation", src: "p.170; past paed.102, 2000.21",
+      stem: "HIV-positive children:",
+      items: I([
+        ["May receive measles vaccine.", true, "All schedule vaccines if no symptoms (p.170)."],
+        ["May receive oral polio vaccine.", true, "p.170."],
+        ["With symptoms, should not receive BCG.", true, "Only BCG and yellow fever are withheld (p.170)."],
+        ["With symptoms, may receive yellow fever vaccine.", false, "Contraindicated in symptomatic HIV (p.170)."],
+        ["Should also get pneumococcal, varicella, hepatitis A and yearly influenza vaccines.", true, "p.170."],
+      ]),
+      explain: "Rule: asymptomatic = give everything; symptomatic = no BCG, no yellow fever (p.170)." },
+
+    { topic: "Clinical staging", src: "p.160-162; past 2k23.155, mixed-co.119",
+      stem: "A 3-year-old HIV-infected maternal orphan, weight 6 kg, with lymphadenopathy, breathlessness and crackles:",
+      items: I([
+        ["She can be managed as an outpatient.", false, "Severe wasting and respiratory distress need admission."],
+        ["She is WHO stage 2.", false, "Unexplained severe wasting is a stage 4 condition (p.162)."],
+        ["Screening for TB is mandatory.", true, "Every HIV child with chest symptoms (p.154, 170)."],
+        ["If TB is found, TB treatment starts first and ART about 2 weeks later.", true, "p.170."],
+        ["She should routinely be placed in an institution.", false, "Family or community care first (past option)."],
+      ]),
+      explain: "Stages (p.161-162): 1 asymptomatic or PGL; 2 mild (zoster, oral ulcers, parotid, molluscum); 3 advanced (persistent diarrhoea, fever, PTB, LIP); 4 severe (PCP, Kaposi, oesophageal candida, encephalopathy, severe wasting)." },
+
+    { topic: "Clinical features", src: "p.160; past paed.806",
+      stem: "Concerning paediatric HIV/AIDS:",
+      items: I([
+        ["It is caused by HTLV.", false, "HIV (p.159)."],
+        ["It can be cured with zidovudine.", false, "ART suppresses but does not cure (p.164)."],
+        ["It is a common cause of illness and death in Nigerian children.", true, "p.159."],
+        ["It can be acquired by the fetus in utero.", true, "p.160."],
+        ["Bilateral painless parotid enlargement is common in infected children.", true, "p.160."],
+      ]),
+      explain: "Conditions common in HIV but uncommon otherwise (p.160): recurrent severe bacterial infections, persistent thrush, parotid enlargement, persistent lymphadenopathy, zoster." },
+
+    { topic: "Treatment", src: "p.164-166; past 2017.28, paed.730",
+      stem: "SK, a 9-month-old, is newly diagnosed with HIV and has no symptoms:",
+      items: I([
+        ["Her CD4 count decides whether she needs ART.", false, "Outside the slide: WHO treats all children regardless of CD4 or stage."],
+        ["Her viral load decides whether she needs ART.", false, "Treat all."],
+        ["The slide's regimen for her age is ABC/3TC/LPV/r.", true, "p.166 (2019 FMOH)."],
+        ["All children start ART regardless of clinical and immune status.", true, "Outside the slide: the WHO treat-all policy."],
+        ["Two protease inhibitors together are the accepted regimen.", false, "Two NRTIs plus a third drug (NNRTI, PI or INSTI) (p.165-166)."],
+      ]),
+      explain: "Adults and adolescents: TLD (tenofovir, lamivudine, dolutegravir) (p.166). Guidelines change; check the current national one." },
+
+    { topic: "Monitoring and failure", src: "p.166-168",
+      stem: "Monitoring a child on ART:",
+      items: I([
+        ["Virological suppression is a viral load below 1,000 copies/ml.", true, "p.166."],
+        ["Clinical failure is a new or recurrent WHO stage 3 or 4 event.", true, "p.167."],
+        ["Viral load is checked every 3 months.", false, "Every 6 months; CD4 every 3 months (p.168)."],
+        ["Nevirapine's main toxicity is life-threatening rash and hepatitis.", true, "p.167."],
+        ["Zidovudine causes anaemia and neutropenia.", true, "p.167."],
+      ]),
+      explain: "Adherence of 95% or more is needed; poor adherence breeds resistance (p.169)." },
+
+    { topic: "IRIS", src: "p.168",
+      stem: "Immune reconstitution inflammatory syndrome (IRIS):",
+      items: I([
+        ["It is a paradoxical worsening after starting ART.", true, "p.168."],
+        ["It usually happens in the first few weeks of ART.", true, "p.168."],
+        ["CD4 rises and viral load falls.", true, "p.168."],
+        ["It means ART has failed and must be stopped.", false, "It reflects immune recovery; treat the infection and continue ART (p.168)."],
+        ["TB is a common cause.", true, "p.168."],
+      ]),
+      explain: "Distinguish IRIS (CD4 rising) from treatment failure (viral load high, CD4 falling)." },
+
+    { topic: "Opportunistic infections", src: "p.169-170",
+      stem: "Opportunistic infections in HIV-infected children:",
+      items: I([
+        ["Pneumocystis pneumonia peaks at 3-6 months of age.", true, "p.169."],
+        ["PCP is treated with high-dose co-trimoxazole for 21 days, plus steroids if severe.", true, "p.169."],
+        ["Lymphoid interstitial pneumonitis typically occurs in the first month of life.", false, "Over 2 years of age (p.170)."],
+        ["LIP may be associated with clubbing and parotid enlargement.", true, "p.170."],
+        ["Co-trimoxazole prophylaxis also protects against toxoplasmosis and malaria.", true, "p.170."],
+      ]),
+      explain: "LIP: slow hypoxia, reticulonodular X-ray, clubbing, parotids; treat with steroids (p.170)." },
+
+    { topic: "HIV nephropathy", src: "past paed.677, 732, 2014.4 (outside the slide)",
+      stem: "HIV nephropathy in children:",
+      items: I([
+        ["It may manifest before AIDS develops.", true, "Outside the slide."],
+        ["HIV-associated glomerulosclerosis shows a striking predilection for black people.", true, "Outside the slide."],
+        ["Proteinuria is the earliest and most consistent finding.", true, "Outside the slide."],
+        ["The kidneys are small and shrunken.", false, "Typically ENLARGED and echogenic."],
+        ["Focal segmental glomerulosclerosis carries a better outcome.", false, "FSGS has the worse outcome."],
+      ]),
+      explain: "This exact question has come up in at least 4 sittings." },
+  ]
+}]);
+})();
+
+</script>
+<script>
 // Paediatrics · True/False (5 statements per stem, −½ per wrong) · Infectious diseases 1: immunisation, schedule, catch-up.
 // Slide source: Paediatrics CS edited.pdf, Immunisation in childhood p.121-127 (schedule table is an image on p.125).
 // "Outside the slide" = standard teaching (WHO/Nigeria NPI practice) that the deck does not state; page numbers per stem live in pa-pages.js.
@@ -8499,7 +8760,7 @@ const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
 window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
   id: "pa-tf-id-3",
   subject: "Paediatrics",
-  group: "Infectious diseases",
+  group: "Tuberculosis",
   type: "tf",
   title: "Paediatrics T/F · Infectious diseases 3: tuberculosis (11 stems)",
   negativeMarking: true,
@@ -8640,7 +8901,7 @@ const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
 window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
   id: "pa-tf-id-4",
   subject: "Paediatrics",
-  group: "Infectious diseases",
+  group: "HIV",
   type: "tf",
   title: "Paediatrics T/F · Infectious diseases 4: HIV/AIDS (17 stems)",
   negativeMarking: true,
@@ -10371,6 +10632,155 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
 
 </script>
 <script>
+// Paediatrics · True/False (5 statements per stem, −½ per wrong) · Tuberculosis: past-paper drill.
+// Stems modelled on real past questions (numbers in src); keys checked against slides p.151-158 and TB meningitis p.279-280.
+(function(){
+const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
+window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
+  id: "pa-tf-tb",
+  subject: "Paediatrics",
+  group: "Tuberculosis",
+  type: "tf",
+  title: "Paediatrics T/F · TB past-paper drill (12 stems)",
+  negativeMarking: true,
+  questions: [
+    { topic: "Childhood TB", src: "p.153, 156-157; past paed.14",
+      stem: "Childhood tuberculosis:",
+      items: I([
+        ["BCG immunisation gives absolute immunity.", false, "It mainly protects young children from severe forms (miliary, meningeal); not absolute."],
+        ["Cough of 2 weeks or more is a key symptom of presumptive TB.", true, "p.153."],
+        ["Phlyctenular conjunctivitis reflects hypersensitivity to tubercle protein.", true, "p.153-154."],
+        ["Steroids are routinely indicated in pulmonary TB.", false, "Only TB meningitis, pericarditis, pleural effusion and similar (p.157)."],
+        ["Abdominal TB and TB adenitis are treated for 12 months.", false, "6 months, 2RHZE/4RH (p.157). 12 months: meningitis, miliary, bone/joint."],
+      ]),
+      explain: "Twelve-month TB = 'Brain, Blood, Bone': meningitis, miliary, spine/joint (2RHZE/10RH) (p.157)." },
+
+    { topic: "Hypersensitivity and manifestations", src: "p.153-155; past paed.692, 823",
+      stem: "Recognised manifestations of TB include:",
+      items: I([
+        ["Erythema nodosum.", true, "A hypersensitivity (muco-cutaneous) feature (p.153)."],
+        ["Phlyctenular conjunctivitis.", true, "Red eye with white specks at the corneal border (p.154)."],
+        ["Pericarditis.", true, "p.153."],
+        ["Osteomyelitis, commonly of the spine.", true, "Pott's disease (p.153)."],
+        ["Pterygium.", false, "Not a TB feature."],
+      ]),
+      explain: "Hypersensitivity features: erythema nodosum, phlyctenular conjunctivitis (p.153). Cavities reflect disease, not hypersensitivity." },
+
+    { topic: "Pathogenesis", src: "p.152-153; past paed.1529, 803",
+      stem: "Following exposure to M. tuberculosis:",
+      items: I([
+        ["Most exposed people (70-90%) never develop symptoms.", true, "p.152."],
+        ["The primary complex is a lung cavity plus hilar nodes.", false, "It is the primary FOCUS plus the regional lymph nodes; cavities are unusual in children (p.152)."],
+        ["Miliary TB is disseminated infection through the bloodstream.", true, "p.153."],
+        ["A person with latent TB feels well and is not infectious.", true, "Outside the slide's words; standard definition."],
+        ["A person with latent TB can never develop TB later in life.", false, "Reactivation can occur years later (p.153)."],
+      ]),
+      explain: "Timetable (p.153): miliary/meningeal 2-6 months, adenitis 3-9 months, bones and joints years, renal over 10 years." },
+
+    { topic: "Risk and resurgence", src: "p.151, 153; past paed.808, 809, 829",
+      stem: "Concerning risk of TB:",
+      items: I([
+        ["Infants and children under 5 years are at increased risk of disseminated disease.", true, "Extremes of age (p.153)."],
+        ["People with HIV, diabetes, measles or pertussis, or on long-term steroids are at higher risk.", true, "p.153."],
+        ["Close household contacts of open (smear-positive) TB are at increased risk of exposure.", true, "p.151."],
+        ["Drinking unpasteurised milk can transmit M. bovis.", true, "p.151."],
+        ["Young adults are at higher risk of disseminated disease than infants.", false, "Infants and the immunocompromised are (p.153)."],
+      ]),
+      explain: "Resurgence (p.151): HIV, poverty, drug resistance, weak TB programmes." },
+
+    { topic: "Pulmonary TB", src: "p.153-156; past paed.1429, 1484",
+      stem: "Concerning pulmonary TB in children:",
+      items: I([
+        ["It is compatible with a negative tuberculin test.", true, "False negatives: malnutrition, HIV, miliary TB (p.156)."],
+        ["Absent chest signs rule out the diagnosis.", false, "Signs are often few in children."],
+        ["It is a cause of bronchiectasis.", true, "Listed in the differential/sequelae (p.155)."],
+        ["It is confined to the low socio-economic class.", false, "Commoner with poverty, but not confined."],
+        ["Absence of cavities on chest X-ray excludes it.", false, "Childhood PTB is mostly primary complex, hilar nodes and consolidation (p.155)."],
+      ]),
+      explain: "PTB is the commonest form (70%). X-ray: hilar enlargement, consolidation, atelectasis, effusion; cavities less common (p.155)." },
+
+    { topic: "Diagnosis", src: "p.154-155; past 2k23.181, mixed-co.120, 2k17-2k2.441",
+      stem: "Diagnosis of TB in children:",
+      items: I([
+        ["AFB smear is mandatory before treatment.", false, "Diagnosis can be clinical; AFB is used where Xpert is unavailable and for monitoring (p.155)."],
+        ["Xpert MTB/RIF can be used in children, including on gastric aspirate.", true, "p.154."],
+        ["ESR is very helpful in making the diagnosis.", false, "ESR and TST have limited value (p.154)."],
+        ["Every child with TB should have an HIV test.", true, "p.154."],
+        ["Interferon-gamma release assays are recommended in high-burden countries.", false, "WHO: do not use them there (p.155)."],
+      ]),
+      explain: "Specimens: sputum, induced sputum, gastric aspirate (early morning, after overnight fast). Culture (LJ, MGIT) is the gold standard (p.154-155)." },
+
+    { topic: "Treatment", src: "p.157; past 2k23.193, mixed-co.120",
+      stem: "First-line drugs for TB in children include:",
+      items: I([
+        ["Isoniazid.", true, "p.157."],
+        ["Rifampicin.", true, "p.157."],
+        ["Streptomycin.", false, "Not first line in children (p.157)."],
+        ["Ethambutol.", true, "p.157."],
+        ["Amikacin.", false, "Second-line, for drug-resistant TB."],
+      ]),
+      explain: "RHZE: rifampicin (orange urine, hepatitis), isoniazid (neuropathy: give pyridoxine), pyrazinamide (gout, hepatitis), ethambutol (optic neuritis) (p.157)." },
+
+    { topic: "Common forms in Ibadan", src: "p.153, 155; past paed.708, 847, 1507",
+      stem: "Common forms of TB in children in Ibadan include:",
+      items: I([
+        ["TB adenitis.", true, "Painless, asymmetric node enlargement over a month, most often in the neck (p.155)."],
+        ["Spinal TB (Pott's disease).", true, "p.153."],
+        ["Miliary TB.", true, "p.153."],
+        ["Pulmonary TB.", true, "The commonest form (p.155)."],
+        ["TB adenitis should be incised and drained.", false, "Treated with anti-TB drugs (6 months); I&D leaves a discharging sinus."],
+      ]),
+      explain: "Past-paper keys for 'TB of the hip' and 'psoas abscess' are disputed; the safe statements are above." },
+
+    { topic: "Spinal TB", src: "p.153-154; past paed.790, 1540, 2k17-2k2.527",
+      stem: "TB of the spine with cord compression:",
+      items: I([
+        ["A gibbus (angulation of the spine) may be seen.", true, "p.154."],
+        ["Hypertonia and hyperreflexia (upper motor neuron signs) are typical.", true, "Reduced power, increased reflexes (p.154)."],
+        ["Muscle power is normal.", false, "Power is reduced (p.154)."],
+        ["Ankle clonus is absent.", false, "Clonus is present with UMN lesions."],
+        ["A chest X-ray is part of the work-up.", true, "Look for pulmonary TB (p.154)."],
+      ]),
+      explain: "Picture station: gibbus = Pott's disease. Treat 12 months (2RHZE/10RH) (p.157)." },
+
+    { topic: "TB meningitis", src: "p.279-280; past paed.720, 1341",
+      stem: "TB meningitis:",
+      items: I([
+        ["It is a benign disease.", false, "Stage III has high mortality and many sequelae (p.279)."],
+        ["CSF typically shows a polymorph pleocytosis.", false, "LYMPHOCYTES, high protein, low glucose (p.279)."],
+        ["Steroids are useful in management.", true, "p.157."],
+        ["Choroidal tubercles may be seen on fundoscopy.", true, "p.279."],
+        ["It usually occurs 2-6 months after primary infection, mostly at 6 months to 4 years.", true, "p.279."],
+      ]),
+      explain: "Stages: I non-specific (fever, irritability), II meningism and seizures, III coma and decerebrate rigidity. Sequelae: blindness, deafness, paraplegia, hydrocephalus (p.279)." },
+
+    { topic: "Miliary TB", src: "p.153, 157; past paed.820",
+      stem: "In the management of miliary TB:",
+      items: I([
+        ["Treatment lasts 12 months (2RHZE/10RH).", true, "p.157."],
+        ["BCG vaccination is part of treatment.", false, "BCG prevents; it does not treat."],
+        ["Contact tracing is done.", true, "Screen household contacts (p.157)."],
+        ["A lumbar puncture is done to look for TB meningitis.", true, "Outside the slide: meningitis often accompanies miliary TB."],
+        ["Good nutrition is part of care.", true, "Most patients are wasted (p.154)."],
+      ]),
+      explain: "Miliary TB on X-ray: innumerable millet-seed nodules in both lungs." },
+
+    { topic: "Newborn of a mother with TB", src: "p.157; past 2k17-2k2.317",
+      stem: "A 2-day-old baby of a mother with smear-positive TB:",
+      items: I([
+        ["The baby should be separated from the mother and given formula.", false, "Outside the slide: breastfeeding continues while mother and baby are treated."],
+        ["The baby starts isoniazid soon after delivery, continued for 6 months if the chest X-ray is normal.", true, "p.157."],
+        ["BCG is given after the course of isoniazid.", true, "Outside the slide: isoniazid would kill the live BCG."],
+        ["If the baby's chest X-ray is abnormal, full combination treatment is given.", true, "p.157."],
+        ["The mother starts or continues her anti-TB treatment.", true, "p.157."],
+      ]),
+      explain: "A classic short-note topic: management of an infant of a mother with smear-positive TB." },
+  ]
+}]);
+})();
+
+</script>
+<script>
 (function(){
 "use strict";
 const $=s=>document.querySelector(s), app=$("#app"), timerEl=$("#timer");
@@ -10385,7 +10795,7 @@ banks.forEach(b=>{const m=PM[b.id]; if(m&&b.questions) b.questions.forEach((q,i)
 const GROUPS=["Menstrual disorders & DUB","Amenorrhoea & PCOS","Abortion","Ectopic pregnancy","Antepartum haemorrhage","Hypertension in pregnancy","Labour & the partograph","Family planning","Infertility","Fibroids & endometriosis","Anaemia in pregnancy","Postpartum haemorrhage & oxytocics"];
 const COMING=["Antenatal care & booking","Gynaecological cancers","Genital infections & STIs","Prolapse & fistulae","Instruments & imaging (picture test)"];
 let curGroup=null;
-const PGROUPS=["Paediatric endocrinology","Infectious diseases","Pulmonology","Rheumatic fever & endocarditis","Neonatal jaundice","Nephrotic syndrome & AGN","Acute diarrhoea & dehydration","Sickle cell disease","Febrile seizures & epilepsy","Congenital heart disease & heart failure","Meningitis & encephalitis","Childhood tumours","Malaria"];
+const PGROUPS=["Paediatric endocrinology","Infectious diseases","Pulmonology","Rheumatic fever & endocarditis","Neonatal jaundice","Nephrotic syndrome & AGN","Acute diarrhoea & dehydration","Sickle cell disease","Febrile seizures & epilepsy","Congenital heart disease & heart failure","Meningitis & encephalitis","Childhood tumours","Malaria","Tuberculosis","HIV"];
 const PCOMING=["Neonatology","Nutrition & malnutrition","Nephrology","Neurology","Gastroenterology"];
 const TYPE_LABEL={cards:"Flashcards",mcq:"Multiple choice",essay:"Essays",fillgap:"Fill in the gap",tf:"True / False (5 stems each, negative marking)",pics:"Picture test (5 True / False per picture)"};
 const TYPE_ORDER=["cards","mcq","tf","pics","fillgap","essay"];
