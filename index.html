@@ -6272,7 +6272,7 @@ const F=n=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+n+"?width=720"
 window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
   id: "pa-pics-id-2",
   subject: "Paediatrics",
-  group: "Infectious diseases",
+  group: "Measles, diphtheria, pertussis & tetanus",
   type: "pics",
   title: "Paediatrics Picture test · Diphtheria, tetanus and measles complications (6 pictures)",
   negativeMarking: true,
@@ -7098,6 +7098,31 @@ window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
       explain: "Bone pain in SCD: vaso-occlusive infarct versus osteomyelitis. Fever, localised swelling and positive blood cultures favour infection." },
   ]
 }]);
+})();
+
+</script>
+<script>
+// Splits the mixed Infectious diseases picture test (pa-pics-id) into per-topic picture banks, so every topic tile has its own pictures.
+// Runs after pa-pics-id.js and pa-pages.js; moves each picture's PAGE_MAP entry with it.
+(function(){
+const B=window.QUESTION_BANKS||[], PM=window.PAGE_MAP||{};
+const src=B.find(b=>b.id==="pa-pics-id"); if(!src) return;
+const pm=PM["pa-pics-id"]||[];
+const SPLIT=[
+  {re:/measles|tetanus|pertussis/i, id:"pa-pics-id-dpt", group:"Measles, diphtheria, pertussis & tetanus", title:"Paediatrics Picture test · Measles, tetanus and pertussis (5 pictures)"},
+  {re:/TB/, id:"pa-pics-id-tb", group:"Tuberculosis", title:"Paediatrics Picture test · Tuberculosis 2: Mantoux, miliary, scrofula (3 pictures)"},
+  {re:/malaria/i, id:"pa-pics-id-mal", group:"Malaria", title:"Paediatrics Picture test · Malaria 2: thin film (1 picture)"},
+  {re:/HIV/, id:"pa-pics-id-hiv", group:"HIV", title:"Paediatrics Picture test · HIV 2: thrush, Kaposi, zoster (3 pictures)"},
+];
+const keepQ=[], keepP=[];
+const out=SPLIT.map(s=>({...src, id:s.id, group:s.group, title:s.title, questions:[], _pm:[]}));
+src.questions.forEach((q,i)=>{
+  const k=SPLIT.findIndex(s=>s.re.test(q.topic));
+  if(k<0){keepQ.push(q); keepP.push(pm[i]);} else {out[k].questions.push(q); out[k]._pm.push(pm[i]);}
+});
+src.questions=keepQ; src.title="Paediatrics Picture test · Immunisation: polio ("+keepQ.length+" picture)"; PM["pa-pics-id"]=keepP;
+out.forEach(b=>{PM[b.id]=b._pm; delete b._pm; if(b.questions.length) B.push(b);});
+window.QUESTION_BANKS=B; window.PAGE_MAP=PM;
 })();
 
 </script>
@@ -8554,7 +8579,7 @@ const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
 window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
   id: "pa-tf-id-2",
   subject: "Paediatrics",
-  group: "Infectious diseases",
+  group: "Measles, diphtheria, pertussis & tetanus",
   type: "tf",
   title: "Paediatrics T/F · Infectious diseases 2: measles, diphtheria, pertussis, tetanus (17 stems)",
   negativeMarking: true,
@@ -9223,7 +9248,7 @@ const I=a=>a.map(([t,v,why])=>({t,a:v,why}));
 window.QUESTION_BANKS = (window.QUESTION_BANKS || []).concat([{
   id: "pa-tf-id-6",
   subject: "Paediatrics",
-  group: "Infectious diseases",
+  group: "Measles, diphtheria, pertussis & tetanus",
   type: "tf",
   title: "Paediatrics T/F · Past-paper drill: measles, diphtheria, pertussis, tetanus (14 stems)",
   negativeMarking: true,
@@ -10795,7 +10820,7 @@ banks.forEach(b=>{const m=PM[b.id]; if(m&&b.questions) b.questions.forEach((q,i)
 const GROUPS=["Menstrual disorders & DUB","Amenorrhoea & PCOS","Abortion","Ectopic pregnancy","Antepartum haemorrhage","Hypertension in pregnancy","Labour & the partograph","Family planning","Infertility","Fibroids & endometriosis","Anaemia in pregnancy","Postpartum haemorrhage & oxytocics"];
 const COMING=["Antenatal care & booking","Gynaecological cancers","Genital infections & STIs","Prolapse & fistulae","Instruments & imaging (picture test)"];
 let curGroup=null;
-const PGROUPS=["Paediatric endocrinology","Infectious diseases","Pulmonology","Rheumatic fever & endocarditis","Neonatal jaundice","Nephrotic syndrome & AGN","Acute diarrhoea & dehydration","Sickle cell disease","Febrile seizures & epilepsy","Congenital heart disease & heart failure","Meningitis & encephalitis","Childhood tumours","Malaria","Tuberculosis","HIV"];
+const PGROUPS=["Paediatric endocrinology","Infectious diseases","Pulmonology","Rheumatic fever & endocarditis","Neonatal jaundice","Nephrotic syndrome & AGN","Acute diarrhoea & dehydration","Sickle cell disease","Febrile seizures & epilepsy","Congenital heart disease & heart failure","Meningitis & encephalitis","Childhood tumours","Malaria","Tuberculosis","HIV","Measles, diphtheria, pertussis & tetanus"];
 const PCOMING=["Neonatology","Nutrition & malnutrition","Nephrology","Neurology","Gastroenterology"];
 const TYPE_LABEL={cards:"Flashcards",mcq:"Multiple choice",essay:"Essays",fillgap:"Fill in the gap",tf:"True / False (5 stems each, negative marking)",pics:"Picture test (5 True / False per picture)"};
 const TYPE_ORDER=["cards","mcq","tf","pics","fillgap","essay"];
